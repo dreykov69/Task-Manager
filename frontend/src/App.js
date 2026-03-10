@@ -1,6 +1,7 @@
 import React from "react";
 import RegisterForm from "./components/RegisterForm";
 import LoginForm from "./components/LoginForm";
+import TaskList from "./components/TaskList";
 
 function App() {
   return (
@@ -8,6 +9,8 @@ function App() {
       <RegisterForm />
       <hr />
       <LoginForm />
+      <hr />
+      <TaskList />
     </div>
   );
 }
