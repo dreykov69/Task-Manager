@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
-import RegisterForm from "./components/RegisterForm";
-import LoginForm from "./components/LoginForm";
-import TaskList from "./components/TaskList";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+
+import LoginPage from "./pages/LoginPage";
+import RegisterPage from "./pages/RegisterPage";
+import DashboardPage from "./pages/DashboardPage";
 
 function App() {
 
@@ -9,9 +11,7 @@ function App() {
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    if (token) {
-      setIsLoggedIn(true);
-    }
+    if (token) setIsLoggedIn(true);
   }, []);
 
   const logout = () => {
@@ -20,26 +20,39 @@ function App() {
   };
 
   return (
-    <div>
 
-      <h1>Task Manager</h1>
+    <BrowserRouter>
 
-      {!isLoggedIn && (
-        <>
-          <RegisterForm />
-          <hr />
-          <LoginForm setIsLoggedIn={setIsLoggedIn} />
-        </>
-      )}
+      <Routes>
 
-      {isLoggedIn && (
-        <>
-          <button onClick={logout}>Logout</button>
-          <TaskList />
-        </>
-      )}
+        <Route
+          path="/login"
+          element={<LoginPage setIsLoggedIn={setIsLoggedIn} />}
+        />
 
-    </div>
+        <Route
+          path="/register"
+          element={<RegisterPage />}
+        />
+
+        <Route
+          path="/dashboard"
+          element={
+            isLoggedIn
+              ? <DashboardPage logout={logout} />
+              : <Navigate to="/login" />
+          }
+        />
+
+        <Route
+          path="/"
+          element={<Navigate to="/login" />}
+        />
+
+      </Routes>
+
+    </BrowserRouter>
+
   );
 }
 
