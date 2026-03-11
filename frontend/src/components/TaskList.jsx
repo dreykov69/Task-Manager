@@ -36,6 +36,19 @@ function TaskList() {
     }
   };
 
+  const deleteTask = async (id) => {
+    const token = localStorage.getItem("token");
+
+    try {
+      await axios.delete(`http://localhost:5000/api/tasks/${id}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      setTasks(tasks.filter(task => task.id !== id));
+    } catch (err) {
+      setError("Failed to delete task");
+    }
+  };
+
   return (
     <div>
       <h2>User Tasks</h2>
@@ -60,7 +73,12 @@ function TaskList() {
       {error && <p>{error}</p>}
       <ul>
         {tasks?.map((task) => (
-          <li key={task.id}>{task.title}</li>
+          <li key={task.id}>
+            {task.title}
+            <button onClick={() => deleteTask(task.id)}>
+              Delete
+            </button>
+          </li>
         ))}
       </ul>
     </div>

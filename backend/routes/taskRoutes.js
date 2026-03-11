@@ -29,5 +29,26 @@ router.post("/", authenticateToken, async (req, res) => {
     res.status(500).json({ error: "Failed to create task" });
   }
 });
+router.put("/:id", authenticateToken, async (req, res) => {
+
+  const { id } = req.params;
+  const { title, description } = req.body;
+
+  try {
+
+    const { rows } = await pool.query(
+      "UPDATE tasks SET title=$1, description=$2 WHERE id=$3 AND user_id=$4 RETURNING *",
+      [title, description, id, req.user.id]
+    );
+
+    res.json({ task: rows[0] });
+
+  } catch (err) {
+
+    res.status(500).json({ error: "Failed to update task" });
+
+  }
+
+});
 
 module.exports = router;
